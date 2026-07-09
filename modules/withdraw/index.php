@@ -266,9 +266,9 @@ function calculateWithdrawAmount() {
         const netReceive = amountVal - charge;
         
         if (netReceive > 0) {
-            previewEl.innerText = `Charge: ৳\${charge.toFixed(2)} | Net Receive: ৳\${netReceive.toFixed(2)}`;
+            previewEl.innerText = `Charge: ৳${charge.toFixed(2)} | Net Receive: ৳${netReceive.toFixed(2)}`;
         } else {
-            previewEl.innerText = `Charge: ৳\${charge.toFixed(2)} | Net Receive: ৳0.00 (Low Amount)`;
+            previewEl.innerText = `Charge: ৳${charge.toFixed(2)} | Net Receive: ৳0.00 (Low Amount)`;
         }
         previewEl.classList.remove('hidden');
     } else {

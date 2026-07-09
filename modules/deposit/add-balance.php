@@ -308,7 +308,7 @@ function calculateCharge() {
         const fixed = parseFloat(selectedGateway.charge_fixed);
         const charge = (amt * (percent / 100)) + fixed;
         const payable = amt + charge;
-        preview.innerText = `Charge: ৳\${charge.toFixed(2)} | Total: ৳\${payable.toFixed(2)}`;
+        preview.innerText = `Charge: ৳${charge.toFixed(2)} | Total: ৳${payable.toFixed(2)}`;
         preview.classList.remove('hidden');
     } else {
         preview.classList.add('hidden');
