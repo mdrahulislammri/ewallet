@@ -126,9 +126,44 @@ CREATE TABLE IF NOT EXISTS `user_gateways` (
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Table for KYC Submissions
+CREATE TABLE IF NOT EXISTS `kyc_submissions` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT NOT NULL,
+  `full_name` VARCHAR(100) NOT NULL,
+  `phone` VARCHAR(20) NOT NULL,
+  `address` VARCHAR(255) NOT NULL,
+  `document_type` VARCHAR(50) NOT NULL,
+  `document_number` VARCHAR(100) NOT NULL,
+  `front_image` VARCHAR(255) NOT NULL,
+  `back_image` VARCHAR(255) NOT NULL,
+  `status` ENUM('Pending', 'Approved', 'Rejected') NOT NULL DEFAULT 'Pending',
+  `admin_feedback` VARCHAR(255) DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Table for Feedbacks
+CREATE TABLE IF NOT EXISTS `feedbacks` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT NOT NULL,
+  `rating` INT NOT NULL,
+  `message` TEXT NOT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Seed Initial Users (Default Customer & Admin)
+INSERT INTO `users` (`id`, `username`, `full_name`, `email`, `phone`, `password`, `pin`, `balance`, `commission`, `vip_status`, `is_admin`, `status`) VALUES
+(1, 'rahul', 'MD Rahul Islam', 'mdrahulislammri@gmail.com', '01789456321', '$2y$10$ZHIs784dsbkqmoCPR7pRp.rGGJcGKnpxU5qDeQT..XYBSyHtdDZg6', '123456', 50000.00, 1250.00, 'Bronze', 0, 'Active'),
+(2, 'admin', 'System Administrator', 'admin@ewallet.com', '01700000000', '$2y$12$w.eLgqSf4GAsboDaB/cix.cEhr8ZBpnVmIygyxx8bYQr2ZlQ.jEtO', '654321', 0.00, 0.00, 'Regular', 1, 'Active');
+
 -- Seed Initial Payment Gateways
 INSERT INTO `gateways` (`id`, `name`, `logo`, `currency`, `min_limit`, `max_limit`, `charge_percent`, `charge_fixed`, `account_number`, `instructions`, `type`, `status`) VALUES
 (1, 'bKash Personal', 'bkash.jpg', 'BDT', 20000.00, 50000.00, 0.00, 0.00, '01357059230', 'অনুগ্রহ করে শুধুমাত্র Send Money অথবা Cash In অপশন ব্যবহার করুন।', 'both', 'Active'),
 (2, 'Nagad Personal', 'nagad.jpg', 'BDT', 20000.00, 50000.00, 0.00, 0.00, '01357059230', 'অনুগ্রহ করে শুধুমাত্র Send Money অথবা Cash In অপশন ব্যবহার করুন।', 'both', 'Active'),
 (3, 'Rocket Personal', 'rocket.jpg', 'BDT', 20000.00, 50000.00, 0.00, 0.00, '01357059230', 'অনুগ্রহ করে শুধুমাত্র Send Money অথবা Cash In অপশন ব্যবহার করুন।', 'both', 'Active'),
 (4, 'Binance Pay', 'binance.jpg', 'BDT', 20000.00, 50000.00, 0.00, 0.00, '01357059230', 'অনুগ্রহ করে শুধুমাত্র Send Money অথবা Cash In অপশন ব্যবহার করুন।', 'both', 'Active');
+
