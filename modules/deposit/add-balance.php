@@ -1,7 +1,7 @@
 <?php
 // dashboard/add-balance.php - Add Balance / Deposit Request Page (Merged index2 & index3 style)
-require_once __DIR__ . '/../config/db.php';
-require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../../config/db.php';
+require_once __DIR__ . '/../../includes/functions.php';
 
 // Protect page
 require_login();

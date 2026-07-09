@@ -1,3 +1,4 @@
+Options -MultiViews
 RewriteEngine On
 
 # 1. Redirect external requests for .php files to extensionless URLs
@@ -5,7 +6,30 @@ RewriteCond %{REQUEST_METHOD} !POST
 RewriteCond %{THE_REQUEST} \s/+(.+)\.php[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
 
-# 2. Rewrite internal requests without extension to .php files if they exist
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME}.php -f
-RewriteRule ^(.*?)/?$ $1.php [L]
+# 2. Rewrite pretty URLs to index.php?module=...
+# Check if requested path is a real file or directory (like assets, uploads)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Rewrite rules for specific landing / auth pages:
+RewriteRule ^login/?$ index.php?module=login [QSA,L]
+RewriteRule ^register/?$ index.php?module=register [QSA,L]
+RewriteRule ^forgot-password/?$ index.php?module=forgot-password [QSA,L]
+RewriteRule ^logout/?$ index.php?module=logout [QSA,L]
+RewriteRule ^services/?$ index.php?module=services [QSA,L]
+RewriteRule ^how-it-works/?$ index.php?module=how-it-works [QSA,L]
+RewriteRule ^trust/?$ index.php?module=trust [QSA,L]
+RewriteRule ^terms/?$ index.php?module=terms [QSA,L]
+RewriteRule ^privacy/?$ index.php?module=privacy [QSA,L]
+
+# Rewrite rules for dashboard subpages:
+RewriteRule ^dashboard/?$ index.php?module=dashboard [QSA,L]
+RewriteRule ^dashboard/account/?$ index.php?module=profile [QSA,L]
+RewriteRule ^dashboard/add-balance/?$ index.php?module=deposit [QSA,L]
+RewriteRule ^dashboard/gateway/?$ index.php?module=gateway [QSA,L]
+RewriteRule ^dashboard/user-requests/?$ index.php?module=user-requests [QSA,L]
+RewriteRule ^dashboard/withdraw/?$ index.php?module=withdraw [QSA,L]
+RewriteRule ^dashboard/transactions/?$ index.php?module=transactions [QSA,L]
+RewriteRule ^dashboard/insight/?$ index.php?module=insight [QSA,L]
+RewriteRule ^dashboard/vip/?$ index.php?module=vip [QSA,L]

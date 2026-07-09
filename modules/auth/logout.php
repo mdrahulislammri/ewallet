@@ -1,6 +1,6 @@
 <?php
 // logout.php - Destroy user session and logout
-require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/../../includes/functions.php';
 
 // Unset all session values
 $_SESSION = [];

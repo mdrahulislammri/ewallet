@@ -1,6 +1,6 @@
 <?php
 // terms.php - Terms and Conditions Page
-include_once __DIR__ . '/includes/header.php';
+include_once __DIR__ . '/../../includes/header.php';
 ?>
 
 <section class="py-16 bg-[#0D1424] border-b border-slate-900 text-center relative overflow-hidden">
@@ -63,5 +63,5 @@ include_once __DIR__ . '/includes/header.php';
 </section>
 
 <?php
-include_once __DIR__ . '/includes/footer.php';
+include_once __DIR__ . '/../../includes/footer.php';
 ?>

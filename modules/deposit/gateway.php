@@ -1,7 +1,7 @@
 <?php
 // dashboard/gateway.php - Saved User Payment Gateways Management Page
-require_once __DIR__ . '/../config/db.php';
-require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../../config/db.php';
+require_once __DIR__ . '/../../includes/functions.php';
 
 // Protect page
 require_login();

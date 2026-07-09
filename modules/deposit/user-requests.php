@@ -1,7 +1,7 @@
 <?php
 // dashboard/user-requests.php - User Deposits & Withdrawals Requests Status Page
-require_once __DIR__ . '/../config/db.php';
-require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../../config/db.php';
+require_once __DIR__ . '/../../includes/functions.php';
 
 // Protect page
 require_login();

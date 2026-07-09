@@ -1,7 +1,7 @@
 <?php
 // login.php - User Login Page
-require_once __DIR__ . '/config/db.php';
-require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/../../config/db.php';
+require_once __DIR__ . '/../../includes/functions.php';
 
 // Redirect to dashboard if already logged in
 require_guest();
