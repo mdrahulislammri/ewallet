@@ -198,7 +198,7 @@ require_once __DIR__ . '/includes/header.php';
         </h3>
         <p class="text-sm text-slate-300">আপনি কি নিশ্চিত যে আপনি গ্রাহক <span id="approve-username" class="font-bold text-white"></span>-এর KYC আবেদনটি অনুমোদন করতে চান?</p>
         
-        <form method="POST" action="/admin/kyc?status=<?php echo urlencode($status_filter); ?>" class="mt-6 flex gap-2 justify-end">
+        <form method="POST" class="mt-6 flex gap-2 justify-end">
             <?php csrf_input(); ?>
             <input type="hidden" name="action" value="approve">
             <input type="hidden" id="approve-id" name="id" value="">
@@ -221,7 +221,7 @@ require_once __DIR__ . '/includes/header.php';
         </h3>
         <p class="text-sm text-slate-300">গ্রাহক <span id="reject-username" class="font-bold text-white"></span>-এর KYC আবেদনটি বাতিল করার কারণ লিখুন:</p>
         
-        <form method="POST" action="/admin/kyc?status=<?php echo urlencode($status_filter); ?>" class="mt-4 space-y-4">
+        <form method="POST" class="mt-4 space-y-4">
             <?php csrf_input(); ?>
             <input type="hidden" name="action" value="reject">
             <input type="hidden" id="reject-id" name="id" value="">

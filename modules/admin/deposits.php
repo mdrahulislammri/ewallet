@@ -197,7 +197,7 @@ try {
         </h3>
         <p class="text-sm text-slate-300">আপনি কি নিশ্চিত যে আপনি গ্রাহক <span id="approve-username" class="font-bold text-white"></span>-এর <span id="approve-amount" class="font-bold text-emerald-400"></span> টাকার ডিপোজিট রিকোয়েস্টটি অনুমোদন করতে চান?</p>
         
-        <form method="POST" action="/admin/deposits" class="mt-6 flex gap-2 justify-end">
+        <form method="POST" class="mt-6 flex gap-2 justify-end">
             <?php csrf_input(); ?>
             <input type="hidden" name="action" value="approve">
             <input type="hidden" name="request_id" id="approve-request-id">
@@ -220,7 +220,7 @@ try {
         </h3>
         <p class="text-sm text-slate-300 mb-4">গ্রাহক <span id="reject-username" class="font-bold text-white"></span>-এর রিকোয়েস্টটি বাতিল করার কারণ লিখুন:</p>
         
-        <form method="POST" action="/admin/deposits" class="space-y-4">
+        <form method="POST" class="space-y-4">
             <?php csrf_input(); ?>
             <input type="hidden" name="action" value="reject">
             <input type="hidden" name="request_id" id="reject-request-id">

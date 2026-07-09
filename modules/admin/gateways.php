@@ -143,7 +143,7 @@ try {
             </button>
         </div>
 
-        <form method="POST" action="/admin/gateways" class="space-y-4">
+        <form method="POST" class="space-y-4">
             <?php csrf_input(); ?>
             <input type="hidden" name="action" value="update_gateway">
             <input type="hidden" name="gateway_id" id="modal-gateway-id">
