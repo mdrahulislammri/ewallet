@@ -1,15 +1,19 @@
 <?php
 // admin/includes/header.php - Admin Common Header Layout
-require_once __DIR__ . '/../../config/db.php';
-require_once __DIR__ . '/../../includes/functions.php';
+require_once __DIR__ . '/../../../config/db.php';
+require_once __DIR__ . '/../../../includes/functions.php';
 
 // Require admin access
 require_admin($pdo);
 
 $admin_user = get_logged_in_user($pdo);
 
-// Determine active page
-$current_page = basename($_SERVER['PHP_SELF']);
+// Determine active page using REQUEST_URI
+$current_uri = $_SERVER['REQUEST_URI'];
+function is_active_link($path) {
+    global $current_uri;
+    return (strpos($current_uri, $path) !== false);
+}
 ?>
 <!DOCTYPE html>
 <html lang="bn">
@@ -89,35 +93,35 @@ $current_page = basename($_SERVER['PHP_SELF']);
 
             <!-- Navigation Links -->
             <nav class="space-y-1.5">
-                <a href="/admin/" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo $current_page === 'index.php' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
+                <a href="/admin" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo ($current_uri === '/admin' || $current_uri === '/admin/') ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
                     <i data-lucide="layout-dashboard" class="h-5 w-5"></i>
                     <span>ড্যাশবোর্ড</span>
                 </a>
-                <a href="/admin/users.php" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo $current_page === 'users.php' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
+                <a href="/admin/users" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo is_active_link('/admin/users') ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
                     <i data-lucide="users" class="h-5 w-5"></i>
                     <span>গ্রাহক তালিকা</span>
                 </a>
-                <a href="/admin/kyc.php" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo $current_page === 'kyc.php' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
+                <a href="/admin/kyc" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo is_active_link('/admin/kyc') ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
                     <i data-lucide="shield-check" class="h-5 w-5"></i>
                     <span>KYC যাচাইকরণ</span>
                 </a>
-                <a href="/admin/deposits.php" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo $current_page === 'deposits.php' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
+                <a href="/admin/deposits" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo is_active_link('/admin/deposits') ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
                     <i data-lucide="arrow-down-to-line" class="h-5 w-5"></i>
                     <span>ডিপোজিট রিকোয়েস্ট</span>
                 </a>
-                <a href="/admin/withdrawals.php" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo $current_page === 'withdrawals.php' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
+                <a href="/admin/withdrawals" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo is_active_link('/admin/withdrawals') ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
                     <i data-lucide="arrow-up-from-line" class="h-5 w-5"></i>
                     <span>উইথড্র রিকোয়েস্ট</span>
                 </a>
-                <a href="/admin/transactions.php" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo $current_page === 'transactions.php' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
+                <a href="/admin/transactions" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo is_active_link('/admin/transactions') ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
                     <i data-lucide="receipt" class="h-5 w-5"></i>
                     <span>লেনদেনের ইতিহাস</span>
                 </a>
-                <a href="/admin/gateways.php" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo $current_page === 'gateways.php' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
+                <a href="/admin/gateways" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo is_active_link('/admin/gateways') ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
                     <i data-lucide="settings-2" class="h-5 w-5"></i>
                     <span>পেমেন্ট গেটওয়ে</span>
                 </a>
-                <a href="/admin/support.php" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo $current_page === 'support.php' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
+                <a href="/admin/support" class="flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-300 <?php echo is_active_link('/admin/support') ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/20 font-semibold' : 'text-slate-400 hover:text-white hover:bg-white/5' ?>">
                     <i data-lucide="message-square" class="h-5 w-5"></i>
                     <span>সাপোর্ট টিকিট</span>
                 </a>

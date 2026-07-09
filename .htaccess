@@ -33,3 +33,13 @@ RewriteRule ^dashboard/withdraw/?$ index.php?module=withdraw [QSA,L]
 RewriteRule ^dashboard/transactions/?$ index.php?module=transactions [QSA,L]
 RewriteRule ^dashboard/insight/?$ index.php?module=insight [QSA,L]
 RewriteRule ^dashboard/vip/?$ index.php?module=vip [QSA,L]
+
+# Rewrite rules for admin pages:
+RewriteRule ^admin/?$ index.php?module=admin [QSA,L]
+RewriteRule ^admin/users/?$ index.php?module=admin-users [QSA,L]
+RewriteRule ^admin/kyc/?$ index.php?module=admin-kyc [QSA,L]
+RewriteRule ^admin/deposits/?$ index.php?module=admin-deposits [QSA,L]
+RewriteRule ^admin/withdrawals/?$ index.php?module=admin-withdrawals [QSA,L]
+RewriteRule ^admin/transactions/?$ index.php?module=admin-transactions [QSA,L]
+RewriteRule ^admin/gateways/?$ index.php?module=admin-gateways [QSA,L]
+RewriteRule ^admin/support/?$ index.php?module=admin-support [QSA,L]

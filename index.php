@@ -30,6 +30,16 @@ $modules = [
     'transactions'    => __DIR__ . '/modules/transactions/history.php',
     'insight'         => __DIR__ . '/modules/transactions/insight.php',
     'vip'             => __DIR__ . '/modules/vip/index.php',
+    
+    // Admin panel modules
+    'admin'             => __DIR__ . '/modules/admin/index.php',
+    'admin-users'       => __DIR__ . '/modules/admin/users.php',
+    'admin-kyc'         => __DIR__ . '/modules/admin/kyc.php',
+    'admin-deposits'    => __DIR__ . '/modules/admin/deposits.php',
+    'admin-withdrawals' => __DIR__ . '/modules/admin/withdrawals.php',
+    'admin-transactions'=> __DIR__ . '/modules/admin/transactions.php',
+    'admin-gateways'    => __DIR__ . '/modules/admin/gateways.php',
+    'admin-support'     => __DIR__ . '/modules/admin/support.php',
 ];
 
 if (array_key_exists($module, $modules)) {
