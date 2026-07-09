@@ -43,7 +43,7 @@ try {
 
 <!-- Search and Filter Panel -->
 <div class="glass-card rounded-3xl p-6 mb-8">
-    <form method="GET" action="transactions.php" class="flex flex-col md:flex-row gap-4 items-end">
+    <form method="GET" action="/admin/transactions" class="flex flex-col md:flex-row gap-4 items-end">
         <div class="flex-1 w-full">
             <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">অনুসন্ধান করুন</label>
             <div class="relative">

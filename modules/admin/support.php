@@ -126,7 +126,7 @@ try {
 
                 <!-- Collapsible Reply Form -->
                 <div id="reply-form-<?php echo $t['id']; ?>" class="hidden mt-4 pt-4 border-t border-white/5">
-                    <form method="POST" action="support.php" class="space-y-4">
+                    <form method="POST" action="/admin/support" class="space-y-4">
                         <?php csrf_input(); ?>
                         <input type="hidden" name="action" value="reply_ticket">
                         <input type="hidden" name="ticket_id" value="<?php echo $t['id']; ?>">
