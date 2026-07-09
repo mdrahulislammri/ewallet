@@ -45,6 +45,11 @@ $translations = [
         'kyc_reviewing_title' => 'আপনার NID যাচাইকরণ চলছে',
         'kyc_pending_admin_review' => 'Pending Admin Review',
         'kyc_pending_footer' => 'এডমিন কর্তৃক যাচাই সম্পন্ন হলে স্ট্যাটাস আপডেট হবে।',
+        'kyc_uploading_title' => 'আপনার NID কার্ড সাবমিট হচ্ছে…',
+        'kyc_scanning_title' => 'ডকুমেন্টের তথ্য স্ক্যান করা হচ্ছে…',
+        'kyc_verifying_title' => 'তথ্য যাচাইকরণ চলছে…',
+        'kyc_complete_title' => 'সাবমিশন সম্পন্ন হয়েছে',
+        'kyc_wait_desc' => 'অনুগ্রহ করে অপেক্ষা করুন, আমাদের টিম আপনার ডকুমেন্ট যাচাই করবেন।',
         'full_name' => 'পূর্ণ নাম',
         'mobile_number' => 'মোবাইল নাম্বার',
         'address' => 'ঠিকানা',
@@ -124,6 +129,11 @@ $translations = [
         'kyc_reviewing_title' => 'Your NID verification is in progress',
         'kyc_pending_admin_review' => 'Pending Admin Review',
         'kyc_pending_footer' => 'Status will update once admin review is complete.',
+        'kyc_uploading_title' => 'Uploading your NID…',
+        'kyc_scanning_title' => 'Scanning document data…',
+        'kyc_verifying_title' => 'Verifying authenticity…',
+        'kyc_complete_title' => 'Submission complete',
+        'kyc_wait_desc' => 'Please wait, our team will verify your document.',
         'full_name' => 'Full Name',
         'mobile_number' => 'Mobile Number',
         'address' => 'Address',
@@ -335,6 +345,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 .kyc-progress-loop {
   animation: 1.8s ease-in-out infinite kyc-progress-loop;
 }
+@keyframes kyc-scan{0%{transform:translateY(0)}50%{transform:translateY(96px)}to{transform:translateY(0)}}.kyc-scan-bar{animation:1.6s ease-in-out infinite kyc-scan}@keyframes kyc-pop{0%{opacity:0;transform:scale(.5)}60%{opacity:1;transform:scale(1.15)}to{transform:scale(1)}}.kyc-pop{animation:.7s cubic-bezier(.34,1.56,.64,1) both kyc-pop}
 </style>
 </head><body><div class="min-h-screen bg-gradient-soft pb-24"><header class="sticky top-0 z-30 text-white shadow-soft bg-gradient-card"><div class="mx-auto max-w-2xl px-4 py-4 flex items-center justify-between"><button id="menu-toggle-btn" class="h-10 w-10 rounded-full glass-dark flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-5 w-5" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button><div class="text-center"><div class="text-[11px] opacity-80">Hello, <?php echo esc($user['full_name'] ?: $user['username']); ?></div><div class="text-sm font-semibold flex items-center justify-center gap-1.5">Welcome Back!<span class="inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full ring-1 ring-white/30 bg-white/20  uppercase tracking-wider"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-crown h-2.5 w-2.5" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"></path><path d="M5 21h14"></path></svg> <?php echo esc($user['vip_status']); ?></span></div></div><div class="flex items-center gap-2"><a href="/__l5e/assets-v1/5643e04e-1a41-49a0-a398-d7228ecf6fbd/app-release-4.apk" download="app-release-4.apk" type="application/vnd.android.package-archive" aria-label="App Download" class="relative h-10 px-3 rounded-full glass-dark flex items-center gap-1.5 text-xs font-semibold hover:scale-105 transition-transform"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download h-4 w-4" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg><span class="hidden sm:inline">App</span></a><button id="notif-toggle-btn" class="relative h-11 w-11 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 hover:bg-white/20 hover:scale-105 active:scale-95 shadow-glow group" aria-label="Notifications"><div class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell h-[22px] w-[22px] text-white transition-transform duration-500  group-hover:rotate-[-12deg]" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg></div><span class="absolute inset-2 rounded-xl bg-primary/10 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span></button></div></div></header><main class="mx-auto max-w-2xl px-4 py-5 animate-fade-up">
 <div class="space-y-5 animate-fade-up">
@@ -377,42 +388,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     </div>
 <?php elseif ($kyc_status === 'Pending'): ?>
     <div class="rounded-3xl border bg-card p-6 mt-3 overflow-hidden">
-        <div class="relative mx-auto h-32 w-32">
-            <div class="absolute inset-0 rounded-full bg-warning/15 animate-pulse-ring"></div>
-            <div class="absolute inset-2 rounded-full bg-warning/15 animate-pulse-ring" style="animation-delay: 0.6s;"></div>
-            <div class="relative h-32 w-32 rounded-full bg-gradient-to-br from-warning/25 to-amber-500/15 flex items-center justify-center border border-warning/40">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scan-line h-12 w-12 text-warning kyc-float" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg>
+        <div class="relative mx-auto h-28 w-44">
+            <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/15 to-emerald-500/15 border border-primary/30"></div>
+            <div class="absolute inset-2 rounded-xl bg-background/60 backdrop-blur flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-badge-check h-10 w-10 text-primary/70" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg>
             </div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles absolute -right-1 -top-1 h-5 w-5 text-amber-400 animate-pulse" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
-        </div>
-        <div class="mt-5 text-center">
-            <div class="inline-flex items-center gap-2 rounded-full bg-warning/15 text-warning px-3 py-1 text-xs font-semibold">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> <?php echo __('kyc_pending_admin_review'); ?>
-            </div>
-            <h3 class="mt-3 font-bold text-base"><?php echo __('kyc_reviewing_title'); ?></h3>
-            <p class="mt-1 text-xs text-muted-foreground"><?php echo __('kyc_pending_desc'); ?></p>
-        </div>
-        <div class="mt-5 grid grid-cols-3 gap-2">
-            <div class="rounded-xl border p-2 text-center border-success/40 bg-success/5">
-                <div class="mx-auto h-7 w-7 rounded-full flex items-center justify-center bg-success/20 text-success"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-badge-check h-3.5 w-3.5" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-6.75 0 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg></div>
-                <div class="text-[10px] font-semibold mt-1">প্রাপ্ত</div>
-                <div class="text-[9px] text-muted-foreground">Received</div>
-            </div>
-            <div class="rounded-xl border p-2 text-center border-warning bg-warning/10">
-                <div class="mx-auto h-7 w-7 rounded-full flex items-center justify-center bg-warning/25 text-warning"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-loader-circle h-3.5 w-3.5 animate-spin" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg></div>
-                <div class="text-[10px] font-semibold mt-1">যাচাই</div>
-                <div class="text-[9px] text-muted-foreground">Reviewing</div>
-            </div>
-            <div class="rounded-xl border p-2 text-center border-border opacity-60">
-                <div class="mx-auto h-7 w-7 rounded-full flex items-center justify-center bg-muted text-muted-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></div>
-                <div class="text-[10px] font-semibold mt-1">অনুমোদন</div>
-                <div class="text-[9px] text-muted-foreground">Approval</div>
+            <div class="absolute left-2 right-2 top-2 bottom-2 overflow-hidden rounded-xl pointer-events-none">
+                <div class="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent kyc-scan-bar shadow-[0_0_18px_2px_rgba(16,185,129,0.7)]"></div>
             </div>
         </div>
-        <div class="mt-4 h-1.5 w-full rounded-full bg-muted overflow-hidden">
-            <div class="h-full w-1/2 bg-gradient-to-r from-warning to-amber-400 kyc-progress-loop"></div>
+        <ol class="mt-6 space-y-3">
+            <li class="flex items-center gap-3 rounded-xl border p-3 transition-all border-primary bg-primary/5 animate-fade-in">
+                <div class="h-9 w-9 rounded-full flex items-center justify-center bg-primary/20 text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-loader-circle h-4 w-4 animate-spin" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="text-sm font-semibold"><?php echo __('kyc_uploading_title'); ?></div>
+                    <div class="text-[11px] text-muted-foreground">Uploading your NID…</div>
+                </div>
+            </li>
+            <li class="flex items-center gap-3 rounded-xl border p-3 transition-all border-border opacity-60">
+                <div class="h-9 w-9 rounded-full flex items-center justify-center bg-muted text-muted-foreground">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-fingerprint-pattern h-4 w-4" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path><path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path><path d="M2 12a10 10 0 0 1 18-6"></path><path d="M2 16h.01"></path><path d="M21.8 16c.2-2 .131-5.354 0-6"></path><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"></path><path d="M8.65 22c.21-.66.45-1.32.57-2"></path><path d="M9 6.8a6 6 0 0 1 9 5.2v2"></path></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="text-sm font-semibold"><?php echo __('kyc_scanning_title'); ?></div>
+                    <div class="text-[11px] text-muted-foreground">Scanning document data…</div>
+                </div>
+            </li>
+            <li class="flex items-center gap-3 rounded-xl border p-3 transition-all border-border opacity-60">
+                <div class="h-9 w-9 rounded-full flex items-center justify-center bg-muted text-muted-foreground">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check h-4 w-4" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="text-sm font-semibold"><?php echo __('kyc_verifying_title'); ?></div>
+                    <div class="text-[11px] text-muted-foreground">Verifying authenticity…</div>
+                </div>
+            </li>
+            <li class="flex items-center gap-3 rounded-xl border p-3 transition-all border-border opacity-60">
+                <div class="h-9 w-9 rounded-full flex items-center justify-center bg-muted text-muted-foreground">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-check-corner h-4 w-4" aria-hidden="true"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="m14 20 2 2 4-4"></path></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="text-sm font-semibold"><?php echo __('kyc_complete_title'); ?></div>
+                    <div class="text-[11px] text-muted-foreground">Submission complete</div>
+                </div>
+            </li>
+        </ol>
+        <div class="mt-5 text-center text-xs text-muted-foreground">
+            <?php echo __('kyc_wait_desc'); ?>
         </div>
-        <p class="mt-3 text-center text-[11px] text-muted-foreground"><?php echo __('kyc_pending_footer'); ?></p>
     </div>
 <?php else: ?>
     <?php if ($kyc_status === 'Rejected'): ?>
