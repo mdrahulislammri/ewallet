@@ -1,0 +1,665 @@
+# Project Development Prompt
+
+Build a complete, professional, production-quality user-side web application using:
+
+* Raw PHP
+* HTML5
+* Tailwind CSS
+* Vanilla JavaScript
+* MySQL
+
+## CRITICAL INSTRUCTION: READ THE REFERENCE DESIGNS FIRST
+
+Before writing any code, carefully inspect and analyze every design reference image available inside the `design/` folder.
+
+The images inside the `design/` folder are the PRIMARY and AUTHORITATIVE visual references for this project.
+
+You must recreate the provided designs as accurately as possible.
+
+Do NOT create your own design.
+
+Do NOT replace the reference design with a generic SaaS template.
+
+Do NOT unnecessarily modify the layout.
+
+Do NOT change the visual hierarchy.
+
+Do NOT change the overall design direction.
+
+Do NOT ignore small UI details visible in the reference images.
+
+The final website must closely match the provided reference designs in:
+
+* Layout
+* Header
+* Navigation bar
+* Sidebar
+* Content positioning
+* Section structure
+* Card design
+* Spacing
+* Padding
+* Margins
+* Typography
+* Font sizing
+* Font weights
+* Colors
+* Borders
+* Border radius
+* Shadows
+* Buttons
+* Forms
+* Inputs
+* Icons
+* Images
+* Tables
+* Dashboard components
+* Responsive behavior
+
+Accuracy to the provided design references is more important than adding unnecessary creative changes.
+
+If a page has a corresponding reference image, reproduce that design as closely as technically possible.
+
+If a page does not have a complete reference image, derive its design from the existing design system visible in the other reference images. Maintain consistent colors, typography, spacing, cards, navigation, forms, buttons, and overall visual language.
+
+# IMPORTANT DEVELOPMENT WORKFLOW
+
+Do not attempt to build the entire project carelessly in one step.
+
+Work systematically.
+
+First:
+
+1. Inspect the complete existing project structure.
+2. Inspect every image inside the `design/` folder.
+3. Identify which design image corresponds to which page.
+4. Analyze the shared design system.
+5. Identify reusable components.
+6. Plan the database structure.
+7. Plan the authentication system.
+8. Plan the application architecture.
+9. Then begin implementation.
+
+Build the project carefully, page by page and feature by feature.
+
+After completing each page, verify that:
+
+* The design matches the reference.
+* The page is responsive.
+* Navigation works.
+* Forms work.
+* Backend logic works.
+* Database integration works.
+* There are no PHP errors.
+* There are no JavaScript console errors.
+* There are no broken links.
+* There are no missing assets.
+* There is no unnecessary placeholder content.
+
+# PROJECT SCOPE
+
+For now, build ONLY the complete USER SIDE of the application.
+
+DO NOT create an admin panel.
+
+DO NOT create admin pages.
+
+DO NOT create unnecessary admin functionality.
+
+The admin system will be developed separately only after the entire user-side application is completed and verified.
+
+However, structure the code and database cleanly enough so that an admin panel can be added later without rebuilding the entire application.
+
+# REQUIRED PAGES
+
+Create and fully implement the following pages:
+
+## Public Pages
+
+* `index.php`
+* `services.php`
+* `how-it-works.php`
+* `trust.php`
+* `login.php`
+* `forgot-password.php`
+* `register.php`
+* `terms.php`
+* `privacy.php`
+
+## User Dashboard
+
+* `dashboard.php`
+* `dashboard/add-balance.php`
+* `dashboard/withdraw.php`
+* `dashboard/gateway.php`
+* `dashboard/user-requests.php`
+* `dashboard/transactions.php`
+* `dashboard/vip.php`
+* `dashboard/insight.php`
+* `dashboard/account.php`
+
+IMPORTANT:
+
+The original file list contained:
+
+* `privacy,php`
+* `dashboard/withdraw,php`
+
+These appear to be filename mistakes.
+
+Use the correct filenames:
+
+* `privacy.php`
+* `dashboard/withdraw.php`
+
+# EXTENSIONLESS URL REQUIREMENT
+
+The website URLs shown in the browser must NOT display the `.php` extension.
+
+For example:
+
+Use:
+
+`/services`
+
+Instead of:
+
+`/services.php`
+
+Use:
+
+`/login`
+
+Instead of:
+
+`/login.php`
+
+Use:
+
+`/dashboard/add-balance`
+
+Instead of:
+
+`/dashboard/add-balance.php`
+
+Configure clean URL routing properly using `.htaccess` or another appropriate Raw PHP routing method compatible with standard Apache/cPanel hosting.
+
+Make sure:
+
+* Direct page access works.
+* Internal links use clean URLs.
+* Refreshing a clean URL does not cause a 404 error.
+* Dashboard nested routes work correctly.
+* Existing PHP files remain protected from routing conflicts.
+
+# TECHNOLOGY REQUIREMENTS
+
+Use only:
+
+* Raw PHP
+* HTML5
+* Tailwind CSS
+* Vanilla JavaScript
+* MySQL
+
+Do NOT unnecessarily introduce:
+
+* Laravel
+* React
+* Vue
+* Next.js
+* Node.js backend frameworks
+* Bootstrap
+* Heavy JavaScript frameworks
+
+Keep the application lightweight, maintainable, secure, and compatible with standard PHP hosting and cPanel environments.
+
+# TAILWIND CSS REQUIREMENT
+
+Use Tailwind CSS for the complete frontend styling.
+
+The implementation should be clean and consistent.
+
+Create reusable design patterns for:
+
+* Buttons
+* Form fields
+* Cards
+* Alerts
+* Navigation items
+* Dashboard sections
+* Tables
+* Status badges
+* Modals
+* Dropdowns
+* Empty states
+* Loading states
+
+Do not create inconsistent Tailwind class combinations across different pages.
+
+If the project environment supports a Tailwind build process, use a proper production build instead of relying unnecessarily on the Tailwind CDN.
+
+Optimize the final CSS for production.
+
+# RESPONSIVE DESIGN
+
+The entire website must be fully responsive.
+
+Support:
+
+* Mobile devices
+* Tablets
+* Laptops
+* Desktop monitors
+* Large screens
+
+The responsive behavior must preserve the reference design as closely as possible.
+
+Do not simply hide important content on mobile.
+
+Properly adapt:
+
+* Navigation
+* Sidebar
+* Cards
+* Tables
+* Forms
+* Modals
+* Dashboard layouts
+* Content grids
+
+Prevent:
+
+* Horizontal overflow
+* Broken layouts
+* Overlapping elements
+* Unreadable text
+* Incorrect spacing
+* Oversized or undersized components
+
+# ICONS AND IMAGES
+
+Use professional icons and appropriate images throughout the interface.
+
+IMPORTANT:
+
+Do NOT use emojis as UI icons.
+
+Do NOT use Unicode symbols as replacements for professional icons.
+
+Use a consistent icon library such as Lucide Icons or another lightweight professional icon solution if it matches the reference design.
+
+Use icons where appropriate in:
+
+* Navigation
+* Buttons
+* Form fields
+* Dashboard cards
+* Status indicators
+* Feature sections
+* Actions
+* Empty states
+
+All images must:
+
+* Load correctly.
+* Maintain proper aspect ratios.
+* Be optimized.
+* Use lazy loading where appropriate.
+* Include appropriate alt text.
+* Match the reference design.
+
+# ANIMATION REQUIREMENTS
+
+Add subtle, professional animations only where they improve the user experience.
+
+Possible animations include:
+
+* Lazy reveal animations
+* Scroll reveal animations
+* Fade-in effects
+* Subtle slide animations
+* Button hover transitions
+* Card hover effects
+* Dropdown transitions
+* Modal transitions
+* Loading indicators
+* Skeleton loading states where appropriate
+
+IMPORTANT:
+
+Do not overuse animations.
+
+Do not add flashy or distracting effects.
+
+Do not change the visual character of the reference design.
+
+Animations must be smooth, lightweight, and performance-friendly.
+
+Respect the user's `prefers-reduced-motion` setting where appropriate.
+
+# COMPLETE FUNCTIONALITY REQUIREMENT
+
+This must NOT be a static frontend-only project.
+
+All required user-side functionality must work with PHP and MySQL.
+
+Implement a real database-backed application architecture.
+
+At minimum, properly implement functionality for:
+
+* User registration
+* User login
+* User logout
+* Forgot password flow
+* Secure session management
+* Authentication protection
+* User account management
+* Dashboard data
+* Add balance requests
+* Withdrawal requests
+* Gateway display and selection
+* User requests
+* Transaction history
+* VIP information and status
+* User insights
+* Account/profile management
+
+If some business rules cannot be determined from the reference images or existing project files, do not invent a large, arbitrary system.
+
+Instead:
+
+1. Inspect the existing code and project context.
+2. Infer only what is reasonably supported.
+3. Implement a clean and extensible structure.
+4. Clearly document assumptions where necessary.
+
+# AUTHENTICATION SYSTEM
+
+Create a secure authentication system.
+
+Implement:
+
+* Registration
+* Login
+* Logout
+* Forgot password
+* Password reset architecture
+* Session management
+* Protected dashboard pages
+* Authentication redirects
+* Password hashing using PHP's secure password functions
+* Server-side validation
+* Duplicate account prevention
+* Secure error handling
+
+Unauthenticated users must not be able to directly access dashboard pages.
+
+Authenticated users should not be unnecessarily sent back to login or registration pages.
+
+# DATABASE REQUIREMENTS
+
+Create a clean MySQL database architecture.
+
+Use appropriate tables based on the actual application requirements.
+
+Potential entities may include:
+
+* Users
+* Password reset requests
+* Balance requests
+* Withdrawal requests
+* Payment gateways
+* User requests
+* Transactions
+* VIP plans or VIP status
+* User activity or insight data
+
+However, do not blindly create tables.
+
+First inspect the reference designs and existing project files to determine the actual required data structure.
+
+Use:
+
+* Primary keys
+* Foreign keys where appropriate
+* Proper indexes
+* Correct data types
+* Timestamps
+* Status fields
+* Secure database queries
+
+Use PDO with prepared statements for database operations.
+
+Do NOT use insecure SQL query construction.
+
+Provide a complete `.sql` database schema file required to run the project.
+
+# SECURITY REQUIREMENTS
+
+Follow proper security practices.
+
+Implement protection against:
+
+* SQL injection
+* Cross-site scripting (XSS)
+* Cross-site request forgery (CSRF)
+* Session fixation
+* Unauthorized dashboard access
+* Insecure password storage
+* Malicious form submissions
+
+Use:
+
+* PDO prepared statements
+* `password_hash()`
+* `password_verify()`
+* CSRF tokens
+* Output escaping
+* Secure session handling
+* Server-side validation
+
+Do not expose:
+
+* Database credentials
+* Sensitive configuration
+* Internal errors
+* Stack traces
+* Private application information
+
+# PROJECT ARCHITECTURE
+
+Keep the project organized and maintainable.
+
+Create reusable files and components where appropriate.
+
+For example, the architecture may include:
+
+* Configuration
+* Database connection
+* Authentication helpers
+* Utility functions
+* Reusable public header
+* Reusable public footer
+* Reusable dashboard sidebar
+* Reusable dashboard header
+* Reusable form components
+* Assets
+* JavaScript
+* Compiled CSS
+* Upload directories if required
+
+Do not unnecessarily duplicate the same HTML, PHP logic, navigation, sidebar, header, or footer across every page.
+
+However, the final structure should remain simple enough for a Raw PHP application.
+
+# DESIGN IMPLEMENTATION RULES
+
+These rules are mandatory:
+
+1. Inspect the `design/` folder before coding.
+2. Treat the design images as the source of truth.
+3. Match the reference design as closely as possible.
+4. Do not redesign the website based on personal preference.
+5. Do not replace the reference with a generic template.
+6. Do not add unnecessary sections.
+7. Do not remove sections visible in the reference.
+8. Do not change colors without a valid technical reason.
+9. Do not change typography without a valid technical reason.
+10. Do not change spacing carelessly.
+11. Do not use emojis.
+12. Do not use fake UI functionality.
+13. Do not leave buttons non-functional.
+14. Do not leave forms disconnected from the backend.
+15. Do not use unnecessary placeholder content.
+16. Do not create the admin panel yet.
+17. Do not sacrifice design accuracy for development speed.
+
+# DESIGN ANALYSIS BEFORE IMPLEMENTATION
+
+Before coding, provide a concise implementation analysis containing:
+
+* Detected design files
+* Corresponding pages
+* Main color palette
+* Typography
+* Layout system
+* Public navigation structure
+* Dashboard navigation structure
+* Reusable components
+* Responsive behavior
+* Required backend functionality
+* Proposed database entities
+* Proposed project folder structure
+
+After this analysis, begin implementation.
+
+# PAGE-BY-PAGE DEVELOPMENT PROCESS
+
+Follow this workflow:
+
+Phase 1:
+
+* Inspect existing files.
+* Inspect the `design/` folder.
+* Analyze the designs.
+* Analyze the existing codebase.
+* Create the implementation plan.
+
+Phase 2:
+
+* Set up the core PHP architecture.
+* Set up configuration.
+* Set up PDO database connection.
+* Set up helper functions.
+* Set up authentication.
+* Set up routing and extensionless URLs.
+* Set up shared components.
+
+Phase 3:
+
+* Build public pages carefully.
+* Compare each implementation with its reference design.
+* Fix visual inconsistencies before continuing.
+
+Phase 4:
+
+* Build authentication functionality.
+* Connect forms to PHP and MySQL.
+* Add validation and security.
+
+Phase 5:
+
+* Build the complete user dashboard.
+* Implement every dashboard page.
+* Connect dashboard functionality to the database.
+
+Phase 6:
+
+* Test the complete project.
+* Fix design inconsistencies.
+* Fix responsive issues.
+* Fix PHP errors.
+* Fix JavaScript errors.
+* Fix broken links.
+* Fix database issues.
+* Fix security issues.
+* Optimize performance.
+
+# PERFORMANCE REQUIREMENTS
+
+Optimize the application for good performance.
+
+Implement:
+
+* Optimized images
+* Lazy-loaded images where appropriate
+* Minimal JavaScript
+* Efficient database queries
+* Reusable PHP components
+* Production-ready Tailwind CSS
+* Reduced unnecessary HTTP requests
+* Proper asset loading
+* Appropriate browser caching where possible
+
+Avoid:
+
+* Excessive libraries
+* Unnecessary dependencies
+* Massive JavaScript files
+* Repeated database queries
+* Unoptimized images
+* Blocking animations
+* Duplicate CSS or JS
+
+# QUALITY ASSURANCE
+
+Before considering the project complete, verify all of the following:
+
+* All required pages exist.
+* All clean URLs work.
+* All navigation links work.
+* All reference designs were followed.
+* All forms work.
+* Authentication works.
+* Registration works.
+* Login works.
+* Logout works.
+* Forgot password architecture works.
+* Dashboard protection works.
+* Database operations work.
+* Add balance requests work.
+* Withdrawal requests work.
+* User requests work.
+* Transaction history works.
+* Account management works.
+* Responsive layouts work.
+* Animations work correctly.
+* Images use lazy loading where appropriate.
+* No emojis are used as interface icons.
+* No broken assets exist.
+* No JavaScript console errors exist.
+* No visible PHP warnings or errors exist.
+* No obvious SQL injection vulnerabilities exist.
+* CSRF protection is implemented.
+* XSS protection is implemented.
+* Passwords are securely hashed.
+* The admin panel has NOT been created.
+
+# FINAL INSTRUCTION
+
+Your primary goal is to build a complete, beautiful, professional, responsive, secure, and functional USER-SIDE application that follows the provided reference designs inside the `design/` folder as accurately as possible.
+
+DESIGN ACCURACY IS A TOP PRIORITY.
+
+Do not rush.
+
+Do not redesign the reference.
+
+Do not ignore the provided images.
+
+Do not create the admin panel yet.
+
+If necessary, implement the project one page at a time to maintain design accuracy and code quality.
+
+First inspect the complete project and all reference images inside the `design/` folder, provide the implementation analysis and plan, and only then begin coding.
