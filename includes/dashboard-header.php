@@ -15,8 +15,11 @@ if (!$user) {
 
 $flash = get_flash_message();
 ?>
+<?php
+$theme = isset($_COOKIE['theme']) ? $_COOKIE['theme'] : 'dark';
+?>
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="<?php echo $theme === 'dark' ? 'dark' : ''; ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -181,10 +184,22 @@ $flash = get_flash_message();
 
                 <!-- Notifications & Profile Menu -->
                 <div class="flex items-center space-x-2">
-                    <!-- Notifications Trigger (Cosmetic) -->
+                    <!-- Notifications Trigger -->
+                    <?php
+                    $unread_notif_count = 0;
+                    if (isset($pdo) && isset($user)) {
+                        try {
+                            $stmt = $pdo->prepare("SELECT COUNT(*) FROM notifications WHERE user_id = ? AND is_read = 0");
+                            $stmt->execute([$user['id']]);
+                            $unread_notif_count = (int)$stmt->fetchColumn();
+                        } catch (PDOException $e) {}
+                    }
+                    ?>
                     <button class="p-2 rounded-xl text-slate-400 hover:text-teal-400 hover:bg-slate-800/40 nav-transition relative">
                         <i data-lucide="bell" class="h-5 w-5"></i>
-                        <span class="absolute top-2 right-2 h-2 w-2 rounded-full bg-teal-500"></span>
+                        <?php if ($unread_notif_count > 0): ?>
+                            <span class="absolute top-2 right-2 h-2 w-2 rounded-full bg-teal-500 animate-pulse"></span>
+                        <?php endif; ?>
                     </button>
 
                     <!-- Avatar/Profile Icon Link -->

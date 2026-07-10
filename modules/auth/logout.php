@@ -17,10 +17,16 @@ if (ini_get("session.use_cookies")) {
 // Destroy session
 session_destroy();
 
+$is_admin_logout = isset($_GET['admin']) && $_GET['admin'] === '1';
+
 // Start a clean session to set a success flash message
 session_start();
 set_flash_message('success', 'You have been logged out successfully.');
 
 // Redirect to login
-header("Location: /login");
+if ($is_admin_logout) {
+    header("Location: " . get_admin_url() . "/login");
+} else {
+    header("Location: /login");
+}
 exit;

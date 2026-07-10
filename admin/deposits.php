@@ -51,6 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                         $desc
                     ]);
 
+                    create_notification($pdo, $request['user_id'], 'ডিপোজিট অনুমোদিত', 'আপনার BDT ' . number_format($request['amount'], 2) . ' ডিপোজিট আবেদনটি অনুমোদিত হয়েছে এবং ব্যালেন্স যোগ করা হয়েছে।');
+
                     $success = "ডিপোজিট রিকোয়েস্ট সফলভাবে অনুমোদন করা হয়েছে!";
                 } elseif ($action === 'reject') {
                     if (empty($feedback)) {
@@ -59,6 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                         // Update request status
                         $stmt = $pdo->prepare("UPDATE balance_requests SET status = 'Rejected', admin_feedback = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?");
                         $stmt->execute([$feedback, $request_id]);
+
+                        create_notification($pdo, $request['user_id'], 'ডিপোজিট বাতিল', 'আপনার BDT ' . number_format($request['amount'], 2) . ' ডিপোজিট আবেদনটি বাতিল করা হয়েছে। কারণ: ' . $feedback);
 
                         $success = "ডিপোজিট রিকোয়েস্টটি সফলভাবে বাতিল করা হয়েছে।";
                     }
@@ -113,24 +117,24 @@ try {
 <?php endif; ?>
 
 <!-- Status Filter Tabs -->
-<div class="flex gap-2 mb-8 bg-white/5 border border-white/5 p-1.5 rounded-2xl w-fit">
-    <a href="deposits.php?status=Pending" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all <?php echo $status_filter === 'Pending' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-white' ?>">
+<div class="flex gap-2 mb-8 bg-white/5 border border-white/10 p-1.5 rounded-2xl w-fit">
+    <a href="deposits?status=Pending" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all <?php echo $status_filter === 'Pending' ? 'bg-gradient-to-r from-violet-600 to-indigo-700 text-white shadow-soft' : 'text-muted-foreground hover:text-foreground' ?>">
         পেন্ডিং (Pending)
     </a>
-    <a href="deposits.php?status=Approved" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all <?php echo $status_filter === 'Approved' ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-400 hover:text-white' ?>">
+    <a href="deposits?status=Approved" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all <?php echo $status_filter === 'Approved' ? 'bg-success/20 text-success border border-success/10' : 'text-muted-foreground hover:text-foreground' ?>">
         অনুমোদিত (Approved)
     </a>
-    <a href="deposits.php?status=Rejected" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all <?php echo $status_filter === 'Rejected' ? 'bg-rose-600 text-white shadow-md' : 'text-slate-400 hover:text-white' ?>">
+    <a href="deposits?status=Rejected" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all <?php echo $status_filter === 'Rejected' ? 'bg-warning/20 text-warning border border-warning/10' : 'text-muted-foreground hover:text-foreground' ?>">
         বাতিলকৃত (Rejected)
     </a>
 </div>
 
 <!-- Requests Table -->
-<div class="glass-card rounded-3xl overflow-hidden mb-8">
+<div class="rounded-2xl border bg-card shadow-soft overflow-hidden mb-8">
     <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead>
-                <tr class="border-b border-white/5 text-slate-400 text-xs font-bold uppercase tracking-wider">
+                <tr class="border-b border-white/10 text-muted-foreground text-xs font-bold uppercase tracking-wider">
                     <th class="px-6 py-4">গ্রাহক</th>
                     <th class="px-6 py-4">পেমেন্ট গেটওয়ে</th>
                     <th class="px-6 py-4">পরিমাণ (payable)</th>
@@ -147,36 +151,36 @@ try {
             <tbody class="divide-y divide-white/5 text-sm">
                 <?php if (empty($deposits)): ?>
                     <tr>
-                        <td colspan="7" class="px-6 py-10 text-center text-slate-500">কোনো ডিপোজিট রিকোয়েস্ট নেই।</td>
+                        <td colspan="7" class="px-6 py-10 text-center text-muted-foreground">কোনো ডিপোজিট রিকোয়েস্ট নেই।</td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($deposits as $d): ?>
                         <tr class="hover:bg-white/5 transition-colors">
                             <td class="px-6 py-4">
-                                <div class="font-bold text-white"><?php echo esc($d['full_name']); ?></div>
-                                <div class="text-xs text-slate-400">@<?php echo esc($d['username']); ?></div>
+                                <div class="font-bold text-foreground"><?php echo esc($d['full_name']); ?></div>
+                                <div class="text-xs text-muted-foreground">@<?php echo esc($d['username']); ?></div>
                             </td>
-                            <td class="px-6 py-4 font-semibold text-slate-200"><?php echo esc($d['gateway_name']); ?></td>
-                            <td class="px-6 py-4 font-bold text-emerald-400">
+                            <td class="px-6 py-4 font-semibold text-foreground"><?php echo esc($d['gateway_name']); ?></td>
+                            <td class="px-6 py-4 font-bold text-success">
                                 ৳<?php echo number_format($d['amount'], 2); ?>
-                                <span class="text-[10px] text-slate-400 block font-normal">(payable: ৳<?php echo number_format($d['payable'], 2); ?>)</span>
+                                <span class="text-[10px] text-muted-foreground block font-normal">(payable: ৳<?php echo number_format($d['payable'], 2); ?>)</span>
                             </td>
-                            <td class="px-6 py-4 font-mono"><?php echo esc($d['sender_number']); ?></td>
-                            <td class="px-6 py-4 font-mono font-bold text-blue-400"><?php echo esc($d['transaction_id']); ?></td>
-                            <td class="px-6 py-4 text-xs text-slate-400"><?php echo date('d/m/Y H:i', strtotime($d['created_at'])); ?></td>
+                            <td class="px-6 py-4 font-mono text-foreground"><?php echo esc($d['sender_number']); ?></td>
+                            <td class="px-6 py-4 font-mono font-bold text-primary"><?php echo esc($d['transaction_id']); ?></td>
+                            <td class="px-6 py-4 text-xs text-muted-foreground"><?php echo date('d/m/Y H:i', strtotime($d['created_at'])); ?></td>
                             <?php if ($status_filter === 'Pending'): ?>
                                 <td class="px-6 py-4 text-center">
                                     <div class="flex gap-2 justify-center">
-                                        <button onclick="openApproveModal(<?php echo $d['id']; ?>, '<?php echo esc($d['username']); ?>', <?php echo $d['amount']; ?>)" class="bg-emerald-600/15 hover:bg-emerald-600/30 text-emerald-400 hover:text-white text-xs font-semibold py-1.5 px-3 rounded-xl transition-all">
+                                        <button onclick="openApproveModal(<?php echo $d['id']; ?>, '<?php echo esc($d['username']); ?>', <?php echo $d['amount']; ?>)" class="bg-success/10 hover:bg-success/20 text-success border border-success/20 hover:scale-105 active:scale-95 text-xs font-semibold py-1.5 px-3 rounded-xl transition-all">
                                             অনুমোদন
                                         </button>
-                                        <button onclick="openRejectModal(<?php echo $d['id']; ?>, '<?php echo esc($d['username']); ?>')" class="bg-rose-600/15 hover:bg-rose-600/30 text-rose-400 hover:text-white text-xs font-semibold py-1.5 px-3 rounded-xl transition-all">
+                                        <button onclick="openRejectModal(<?php echo $d['id']; ?>, '<?php echo esc($d['username']); ?>')" class="bg-warning/10 hover:bg-warning/20 text-warning border border-warning/20 hover:scale-105 active:scale-95 text-xs font-semibold py-1.5 px-3 rounded-xl transition-all">
                                             বাতিল
                                         </button>
                                     </div>
                                 </td>
                             <?php else: ?>
-                                <td class="px-6 py-4 text-xs text-slate-400 italic max-w-xs truncate">
+                                <td class="px-6 py-4 text-xs text-muted-foreground italic max-w-xs truncate">
                                     <?php echo !empty($d['admin_feedback']) ? esc($d['admin_feedback']) : 'N/A'; ?>
                                 </td>
                             <?php endif; ?>
@@ -189,22 +193,22 @@ try {
 </div>
 
 <!-- Approve Confirmation Modal -->
-<div id="approve-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm hidden px-4">
-    <div class="glass-card rounded-3xl w-full max-w-md p-6 relative animate-fade-in">
-        <h3 class="font-extrabold text-lg flex items-center gap-2 mb-4 text-emerald-400">
+<div id="approve-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden px-4">
+    <div class="bg-card border border-white/10 shadow-glow shadow-primary/5 rounded-3xl w-full max-w-md p-6 relative overflow-hidden animate-scale-in">
+        <h3 class="font-bold text-base flex items-center gap-2 mb-4 text-success">
             <i data-lucide="check-circle" class="h-5 w-5"></i>
             <span>ডিপোজিট রিকোয়েস্ট অনুমোদন</span>
         </h3>
-        <p class="text-sm text-slate-300">আপনি কি নিশ্চিত যে আপনি গ্রাহক <span id="approve-username" class="font-bold text-white"></span>-এর <span id="approve-amount" class="font-bold text-emerald-400"></span> টাকার ডিপোজিট রিকোয়েস্টটি অনুমোদন করতে চান?</p>
+        <p class="text-sm text-muted-foreground">আপনি কি নিশ্চিত যে আপনি গ্রাহক <span id="approve-username" class="font-bold text-foreground"></span>-এর <span id="approve-amount" class="font-bold text-success"></span> BDT ডিপোজিট রিকোয়েস্টটি অনুমোদন করতে চান?</p>
         
         <form method="POST" class="mt-6 flex gap-2 justify-end">
             <?php csrf_input(); ?>
             <input type="hidden" name="action" value="approve">
             <input type="hidden" name="request_id" id="approve-request-id">
-            <button type="button" onclick="closeApproveModal()" class="bg-white/5 hover:bg-white/10 text-white text-sm font-semibold py-2.5 px-6 rounded-2xl transition-colors">
+            <button type="button" onclick="closeApproveModal()" class="bg-white/5 hover:bg-white/10 border border-white/5 hover:scale-105 active:scale-95 text-white text-sm font-semibold py-2.5 px-6 rounded-2xl transition-all">
                 বাতিল
             </button>
-            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2.5 px-6 rounded-2xl transition-colors">
+            <button type="submit" class="bg-success hover:opacity-95 hover:scale-105 active:scale-95 text-white text-sm font-semibold py-2.5 px-6 rounded-2xl transition-all shadow-soft">
                 হ্যাঁ, অনুমোদন করুন
             </button>
         </form>
@@ -212,26 +216,26 @@ try {
 </div>
 
 <!-- Reject Modal -->
-<div id="reject-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm hidden px-4">
-    <div class="glass-card rounded-3xl w-full max-w-md p-6 relative animate-fade-in">
-        <h3 class="font-extrabold text-lg flex items-center gap-2 mb-4 text-rose-400">
+<div id="reject-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden px-4">
+    <div class="bg-card border border-white/10 shadow-glow shadow-primary/5 rounded-3xl w-full max-w-md p-6 relative overflow-hidden animate-scale-in">
+        <h3 class="font-bold text-base flex items-center gap-2 mb-4 text-warning">
             <i data-lucide="x-circle" class="h-5 w-5"></i>
             <span>ডিপোজিট রিকোয়েস্ট বাতিল</span>
         </h3>
-        <p class="text-sm text-slate-300 mb-4">গ্রাহক <span id="reject-username" class="font-bold text-white"></span>-এর রিকোয়েস্টটি বাতিল করার কারণ লিখুন:</p>
+        <p class="text-sm text-muted-foreground mb-4">গ্রাহক <span id="reject-username" class="font-bold text-foreground"></span>-এর রিকোয়েস্টটি বাতিল করার কারণ লিখুন:</p>
         
         <form method="POST" class="space-y-4">
             <?php csrf_input(); ?>
             <input type="hidden" name="action" value="reject">
             <input type="hidden" name="request_id" id="reject-request-id">
             
-            <textarea name="feedback" required placeholder="ফিডব্যাক (যেমন: ভুল ট্রানজেকশন আইডি বা সেন্ডার নম্বর)" class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors h-24 resize-none"></textarea>
+            <textarea name="feedback" required placeholder="ফিডব্যাক (যেমন: ভুল ট্রানজেকশন আইডি বা সেন্ডার নম্বর)" class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-sm text-foreground focus:outline-none focus:border-warning/60 placeholder-muted-foreground h-24 resize-none transition-all"></textarea>
             
             <div class="flex gap-2 justify-end">
-                <button type="button" onclick="closeRejectModal()" class="bg-white/5 hover:bg-white/10 text-white text-sm font-semibold py-2.5 px-6 rounded-2xl transition-colors">
+                <button type="button" onclick="closeRejectModal()" class="bg-white/5 hover:bg-white/10 border border-white/5 hover:scale-105 active:scale-95 text-white text-sm font-semibold py-2.5 px-6 rounded-2xl transition-all">
                     বাতিল
                 </button>
-                <button type="submit" class="bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold py-2.5 px-6 rounded-2xl transition-colors">
+                <button type="submit" class="bg-warning hover:opacity-95 hover:scale-105 active:scale-95 text-white text-sm font-semibold py-2.5 px-6 rounded-2xl transition-all shadow-soft">
                     বাতিল করুন
                 </button>
             </div>

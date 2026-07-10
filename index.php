@@ -1,9 +1,7 @@
 <?php
 // index.php - Front Controller / Central Router
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/includes/functions.php';
 
 $module = $_GET['module'] ?? 'home';
 
@@ -28,18 +26,20 @@ $modules = [
     'user-requests'   => __DIR__ . '/modules/deposit/user-requests.php',
     'withdraw'        => __DIR__ . '/modules/withdraw/index.php',
     'transactions'    => __DIR__ . '/modules/transactions/history.php',
+    'history'         => __DIR__ . '/modules/transactions/history.php',
     'insight'         => __DIR__ . '/modules/transactions/insight.php',
     'vip'             => __DIR__ . '/modules/vip/index.php',
     
-    // Admin panel modules
-    'admin'             => __DIR__ . '/modules/admin/index.php',
-    'admin-users'       => __DIR__ . '/modules/admin/users.php',
-    'admin-kyc'         => __DIR__ . '/modules/admin/kyc.php',
-    'admin-deposits'    => __DIR__ . '/modules/admin/deposits.php',
-    'admin-withdrawals' => __DIR__ . '/modules/admin/withdrawals.php',
-    'admin-transactions'=> __DIR__ . '/modules/admin/transactions.php',
-    'admin-gateways'    => __DIR__ . '/modules/admin/gateways.php',
-    'admin-support'     => __DIR__ . '/modules/admin/support.php',
+    // Admin panel modules (pointing to isolated subdomain-ready folder)
+    'admin'             => __DIR__ . '/admin/index.php',
+    'admin-users'       => __DIR__ . '/admin/users.php',
+    'admin-kyc'         => __DIR__ . '/admin/kyc.php',
+    'admin-deposits'    => __DIR__ . '/admin/deposits.php',
+    'admin-withdrawals' => __DIR__ . '/admin/withdrawals.php',
+    'admin-transactions'=> __DIR__ . '/admin/transactions.php',
+    'admin-gateways'    => __DIR__ . '/admin/gateways.php',
+    'admin-support'     => __DIR__ . '/admin/support.php',
+    'admin-settings'    => __DIR__ . '/admin/settings.php',
 ];
 
 if (array_key_exists($module, $modules)) {

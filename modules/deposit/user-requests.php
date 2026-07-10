@@ -39,7 +39,10 @@ usort($requests, function($a, $b) {
     return strcmp($b['created_at'], $a['created_at']);
 });
 ?>
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="download_date" content="2026-07-08T13:24:27.674Z"/><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/assets/css/main.css"><meta property="og:title" content="E-Wallet Payment Gateway — বিশ্বস্ত পেমেন্ট এজেন্ট প্ল্যাটফর্ম"><meta property="og:description" content="এজেন্টদের মাধ্যমে দ্রুত Deposit ও Withdraw ম্যানেজ করার নিরাপদ পেমেন্ট গেটওয়ে প্ল্যাটফর্ম। bKash, Nagad, Rocket, Binance সাপোর্ট।"><meta property="og:type" content="website"><meta property="og:site_name" content="E-Wallet Payment Gateway"><meta property="og:url" content="/"><meta name="twitter:title" content="E-Wallet Payment Gateway — বিশ্বস্ত পেমেন্ট এজেন্ট প্ল্যাটফর্ম"><meta name="twitter:description" content="এজেন্টদের মাধ্যমে দ্রুত Deposit ও Withdraw ম্যানেজ করার নিরাপদ পেমেন্ট গেটওয়ে প্ল্যাটফর্ম। bKash, Nagad, Rocket, Binance সাপোর্ট।"><meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5816bca2-77f6-4ab9-828c-f40ad8a7de9b/id-preview-d090a95b--68734c81-61ce-42f4-9ffd-f6fd0d77ef51.lovable.app-1778113120341.png"><meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5816bca2-77f6-4ab9-828c-f40ad8a7de9b/id-preview-d090a95b--68734c81-61ce-42f4-9ffd-f6fd0d77ef51.lovable.app-1778113120341.png"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex, nofollow"><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="anonymous"><title>User Deposit/Withdraw — E-Wallet</title><meta name="description" content="ইউজার রিকোয়েস্ট ম্যানেজমেন্ট।"></head><body><div class="min-h-screen bg-gradient-soft pb-24"><header class="sticky top-0 z-30 text-white shadow-soft bg-gradient-card"><div class="mx-auto max-w-2xl px-4 py-4 flex items-center justify-between"><button class="h-10 w-10 rounded-full glass-dark flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-5 w-5" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button><div class="text-center"><div class="text-[11px] opacity-80">Hello, <?php echo esc($user['full_name'] ?: $user['username']); ?></div><div class="text-sm font-semibold flex items-center justify-center gap-1.5">Welcome Back!<span class="inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full ring-1 ring-white/30 bg-white/20  uppercase tracking-wider"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-crown h-2.5 w-2.5" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"></path><path d="M5 21h14"></path></svg> <?php echo esc($user['vip_status']); ?></span></div></div><div class="flex items-center gap-2"><a href="/__l5e/assets-v1/5643e04e-1a41-49a0-a398-d7228ecf6fbd/app-release-4.apk" download="app-release-4.apk" type="application/vnd.android.package-archive" aria-label="App Download" class="relative h-10 px-3 rounded-full glass-dark flex items-center gap-1.5 text-xs font-semibold hover:scale-105 transition-transform"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download h-4 w-4" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg><span class="hidden sm:inline">App</span></a><button class="relative h-11 w-11 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 hover:bg-white/20 hover:scale-105 active:scale-95 shadow-glow group" aria-label="Notifications"><div class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell h-[22px] w-[22px] text-white transition-transform duration-500  group-hover:rotate-[-12deg]" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg></div><span class="absolute inset-2 rounded-xl bg-primary/10 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span></button></div></div></header><main class="mx-auto max-w-2xl px-4 py-5 animate-fade-up"><div class="space-y-4"><div class="flex items-center gap-3 -mt-1 mb-1"><a href="/dashboard" aria-label="Back" class="h-10 w-10 rounded-full bg-card border shadow-soft flex items-center justify-center text-foreground hover:bg-accent transition"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left h-5 w-5" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a><h1 class="text-xl font-bold">User Deposit / Withdraw</h1></div>
+<?php
+$theme = isset($_COOKIE['theme']) ? $_COOKIE['theme'] : 'dark';
+?>
+<!DOCTYPE html><html class="<?php echo $theme === 'dark' ? 'dark' : ''; ?>"><head><meta charset="utf-8"><meta name="download_date" content="2026-07-08T13:24:27.674Z"/><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/assets/css/main.css"><meta property="og:title" content="E-Wallet Payment Gateway — বিশ্বস্ত পেমেন্ট এজেন্ট প্ল্যাটফর্ম"><meta property="og:description" content="এজেন্টদের মাধ্যমে দ্রুত Deposit ও Withdraw ম্যানেজ করার নিরাপদ পেমেন্ট গেটওয়ে প্ল্যাটফর্ম। bKash, Nagad, Rocket, Binance সাপোর্ট।"><meta property="og:type" content="website"><meta property="og:site_name" content="E-Wallet Payment Gateway"><meta property="og:url" content="/"><meta name="twitter:title" content="E-Wallet Payment Gateway — বিশ্বস্ত পেমেন্ট এজেন্ট প্ল্যাটফর্ম"><meta name="twitter:description" content="এজেন্টদের মাধ্যমে দ্রুত Deposit ও Withdraw ম্যানেজ করার নিরাপদ পেমেন্ট গেটওয়ে প্ল্যাটফর্ম। bKash, Nagad, Rocket, Binance সাপোর্ট।"><meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5816bca2-77f6-4ab9-828c-f40ad8a7de9b/id-preview-d090a95b--68734c81-61ce-42f4-9ffd-f6fd0d77ef51.lovable.app-1778113120341.png"><meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/5816bca2-77f6-4ab9-828c-f40ad8a7de9b/id-preview-d090a95b--68734c81-61ce-42f4-9ffd-f6fd0d77ef51.lovable.app-1778113120341.png"><meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex, nofollow"><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="anonymous"><title>User Deposit/Withdraw — E-Wallet</title><meta name="description" content="ইউজার রিকোয়েস্ট ম্যানেজমেন্ট।"></head><body><div class="min-h-screen bg-gradient-soft pb-24"><header class="sticky top-0 z-30 text-white shadow-soft bg-gradient-card"><div class="mx-auto max-w-2xl px-4 py-4 flex items-center justify-between"><button class="h-10 w-10 rounded-full glass-dark flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-5 w-5" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button><div class="text-center"><div class="text-[11px] opacity-80">Hello, <?php echo esc($user['full_name'] ?: $user['username']); ?></div><div class="text-sm font-semibold flex items-center justify-center gap-1.5">Welcome Back!<span class="inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full ring-1 ring-white/30 bg-white/20  uppercase tracking-wider"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-crown h-2.5 w-2.5" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"></path><path d="M5 21h14"></path></svg> <?php echo esc($user['vip_status']); ?></span></div></div><div class="flex items-center gap-2"><a href="/__l5e/assets-v1/5643e04e-1a41-49a0-a398-d7228ecf6fbd/app-release-4.apk" download="app-release-4.apk" type="application/vnd.android.package-archive" aria-label="App Download" class="relative h-10 px-3 rounded-full glass-dark flex items-center gap-1.5 text-xs font-semibold hover:scale-105 transition-transform"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download h-4 w-4" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg><span class="hidden sm:inline">App</span></a><button class="relative h-11 w-11 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center transition-all duration-300 hover:bg-white/20 hover:scale-105 active:scale-95 shadow-glow group" aria-label="Notifications"><div class="relative"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell h-[22px] w-[22px] text-white transition-transform duration-500  group-hover:rotate-[-12deg]" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg></div><span class="absolute inset-2 rounded-xl bg-primary/10 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span></button></div></div></header><main class="mx-auto max-w-2xl px-4 py-5 animate-fade-up"><div class="space-y-4"><div class="flex items-center gap-3 -mt-1 mb-1"><a href="/dashboard" aria-label="Back" class="h-10 w-10 rounded-full bg-card border shadow-soft flex items-center justify-center text-foreground hover:bg-accent transition"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left h-5 w-5" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></a><h1 class="text-xl font-bold">User Deposit / Withdraw</h1></div>
 <div class="flex gap-2 rounded-full bg-card border p-1">
     <button onclick="filterRequests('all')" id="tab-all-btn" class="flex-1 rounded-full px-4 py-1.5 text-xs font-semibold bg-gradient-brand text-white nav-transition">all</button>
     <button onclick="filterRequests('deposit')" id="tab-deposit-btn" class="flex-1 rounded-full px-4 py-1.5 text-xs font-semibold text-muted-foreground nav-transition">Deposit</button>
@@ -171,4 +174,90 @@ function filterRequests(type) {
     });
 }
 </script>
+
+<!-- Real-time live update polling system -->
+<script>
+function initLiveUpdates() {
+    if (!document.getElementById('live-toast-styles')) {
+        const style = document.createElement('style');
+        style.id = 'live-toast-styles';
+        style.textContent = `
+            .live-toast-card {
+                animation: toast-slide-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            }
+            @keyframes toast-slide-in {
+                from { transform: translateY(-20px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function showLiveToast(message, status = 'Approved') {
+        const toast = document.createElement('div');
+        toast.className = 'live-toast-card fixed top-5 right-5 z-50 flex items-center gap-3 rounded-2xl p-4 shadow-lg border text-white transition-all duration-300';
+        
+        if (status === 'Approved') {
+            toast.style.background = 'linear-gradient(135deg, rgb(16, 185, 129) 0%, rgb(4, 120, 87) 100%)';
+            toast.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+        } else {
+            toast.style.background = 'linear-gradient(135deg, rgb(239, 68, 68) 0%, rgb(185, 28, 28) 100%)';
+            toast.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+        }
+        
+        toast.innerHTML = `
+            <div class="h-6 w-6 rounded-full bg-white/20 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="text-sm font-semibold">${message}</div>
+        `;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.style.transform = 'translateY(-20px)';
+            toast.style.opacity = '0';
+            setTimeout(() => { toast.remove(); }, 300);
+        }, 5000);
+    }
+
+    function pollUpdates() {
+        fetch('/modules/dashboard/live_update.php')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    const balanceEl = document.getElementById('wallet-balance-amount');
+                    if (balanceEl) {
+                        const isHidden = balanceEl.innerText === '••••••';
+                        balanceEl.setAttribute('data-amount', data.formatted_balance);
+                        if (!isHidden) {
+                            balanceEl.innerText = data.formatted_balance;
+                        }
+                    }
+                    
+                    if (data.alerts && data.alerts.length > 0) {
+                        data.alerts.forEach(alert => {
+                            showLiveToast(alert.message, alert.status);
+                            try {
+                                const audio = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-84.wav');
+                                audio.volume = 0.5;
+                                audio.play();
+                            } catch(e) {}
+                        });
+                    }
+                }
+            })
+            .catch(err => console.error('Live update polling failed', err));
+    }
+    
+    setInterval(pollUpdates, 5000);
+    pollUpdates();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLiveUpdates);
+} else {
+    initLiveUpdates();
+}
+</script>
+<script src="/assets/js/spa-navigation.js"></script>
 </body>

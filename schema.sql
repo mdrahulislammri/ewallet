@@ -1,8 +1,3 @@
--- Database Schema for E-Wallet User Side Application
-DROP DATABASE IF EXISTS `ewallet`;
-CREATE DATABASE `ewallet` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `ewallet`;
-
 -- Table for Users
 CREATE TABLE IF NOT EXISTS `users` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
@@ -11,7 +6,6 @@ CREATE TABLE IF NOT EXISTS `users` (
   `email` VARCHAR(100) NOT NULL UNIQUE,
   `phone` VARCHAR(20) NOT NULL UNIQUE,
   `password` VARCHAR(255) NOT NULL,
-  `pin` VARCHAR(6) DEFAULT NULL,
   `balance` DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
   `commission` DECIMAL(15, 2) NOT NULL DEFAULT 0.00,
   `vip_status` VARCHAR(20) NOT NULL DEFAULT 'Regular',
@@ -19,7 +13,9 @@ CREATE TABLE IF NOT EXISTS `users` (
   `is_admin` TINYINT(1) NOT NULL DEFAULT 0,
   `status` VARCHAR(20) NOT NULL DEFAULT 'Active',
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `two_factor` TINYINT(1) DEFAULT 0,
+  `avatar` VARCHAR(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Table for Payment Gateways
@@ -156,9 +152,9 @@ CREATE TABLE IF NOT EXISTS `feedbacks` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Seed Initial Users (Default Customer & Admin)
-INSERT INTO `users` (`id`, `username`, `full_name`, `email`, `phone`, `password`, `pin`, `balance`, `commission`, `vip_status`, `is_admin`, `status`) VALUES
-(1, 'rahul', 'MD Rahul Islam', 'mdrahulislammri@gmail.com', '01789456321', '$2y$10$ZHIs784dsbkqmoCPR7pRp.rGGJcGKnpxU5qDeQT..XYBSyHtdDZg6', '123456', 50000.00, 1250.00, 'Bronze', 0, 'Active'),
-(2, 'admin', 'System Administrator', 'admin@ewallet.com', '01700000000', '$2y$12$w.eLgqSf4GAsboDaB/cix.cEhr8ZBpnVmIygyxx8bYQr2ZlQ.jEtO', '654321', 0.00, 0.00, 'Regular', 1, 'Active');
+INSERT INTO `users` (`id`, `username`, `full_name`, `email`, `phone`, `password`, `balance`, `commission`, `vip_status`, `is_admin`, `status`) VALUES
+(1, 'rahul', 'MD Rahul Islam', 'mdrahulislammri@gmail.com', '01789456321', '$2y$10$ZHIs784dsbkqmoCPR7pRp.rGGJcGKnpxU5qDeQT..XYBSyHtdDZg6', 50000.00, 1250.00, 'Bronze', 0, 'Active'),
+(2, 'admin', 'System Administrator', 'admin@ewallet.com', '01700000000', '$2y$12$w.eLgqSf4GAsboDaB/cix.cEhr8ZBpnVmIygyxx8bYQr2ZlQ.jEtO', 0.00, 0.00, 'Regular', 1, 'Active');
 
 -- Seed Initial Payment Gateways
 INSERT INTO `gateways` (`id`, `name`, `logo`, `currency`, `min_limit`, `max_limit`, `charge_percent`, `charge_fixed`, `account_number`, `instructions`, `type`, `status`) VALUES
@@ -167,3 +163,26 @@ INSERT INTO `gateways` (`id`, `name`, `logo`, `currency`, `min_limit`, `max_limi
 (3, 'Rocket Personal', 'rocket.jpg', 'BDT', 20000.00, 50000.00, 0.00, 0.00, '01357059230', 'অনুগ্রহ করে শুধুমাত্র Send Money অথবা Cash In অপশন ব্যবহার করুন।', 'both', 'Active'),
 (4, 'Binance Pay', 'binance.jpg', 'BDT', 20000.00, 50000.00, 0.00, 0.00, '01357059230', 'অনুগ্রহ করে শুধুমাত্র Send Money অথবা Cash In অপশন ব্যবহার করুন।', 'both', 'Active');
 
+-- Table for System Settings (Telegram bot, etc.)
+CREATE TABLE IF NOT EXISTS `settings` (
+  `id`            INT AUTO_INCREMENT PRIMARY KEY,
+  `setting_key`   VARCHAR(100) NOT NULL UNIQUE,
+  `setting_value` TEXT,
+  `updated_at`    TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Seed default settings
+INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES
+('telegram_bot_token', ''),
+('telegram_chat_id',   ''),
+('telegram_enabled',   '0');
+-- Table for User Notifications
+CREATE TABLE IF NOT EXISTS `notifications` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT NOT NULL,
+  `title` VARCHAR(255) NOT NULL,
+  `message` TEXT NOT NULL,
+  `is_read` TINYINT(1) DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

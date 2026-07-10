@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $_SESSION['username'] = $user['username'];
                         
                         set_flash_message('success', 'সফলভাবে লগইন হয়েছে!');
-                        $success_redirect = ((int)$user['is_admin'] === 1) ? '/admin/' : '/dashboard';
+                        $success_redirect = ((int)$user['is_admin'] === 1) ? get_admin_url() . '/' : '/dashboard';
                         $success_title = 'লগইন সফল হয়েছে!';
                         $success_msg = 'ড্যাশবোর্ডে নিয়ে যাওয়া হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...';
                     }

@@ -1,0 +1,245 @@
+/* admin/assets/css/admin-light.css — Force full light theme for admin panel */
+
+/* ========================
+   1. BASE / BODY
+   ======================== */
+html, body {
+    background-color: #f1f5f9 !important;
+    color: #1e293b !important;
+}
+
+body {
+    background: linear-gradient(135deg, #f8faff 0%, #f1f5f9 60%, #ede9fe 100%) !important;
+    min-height: 100vh;
+}
+
+/* ========================
+   2. SIDEBAR
+   ======================== */
+aside#sidebar {
+    background-color: #ffffff !important;
+    border-right-color: #e2e8f0 !important;
+    box-shadow: 4px 0 16px rgba(139, 92, 246, 0.06) !important;
+}
+
+aside#sidebar * {
+    border-color: #e2e8f0;
+}
+
+/* Sidebar nav links — default state */
+aside#sidebar nav a {
+    color: #475569 !important;
+}
+
+aside#sidebar nav a:hover {
+    background-color: rgba(139, 84, 255, 0.07) !important;
+    color: #8d54ff !important;
+}
+
+/* Active nav link */
+aside#sidebar nav a.active {
+    background: linear-gradient(90deg, rgba(139,84,255,0.12) 0%, rgba(139,84,255,0.04) 100%) !important;
+    color: #8d54ff !important;
+}
+
+/* Nav icon boxes — inactive state */
+aside#sidebar nav a:not(.active) .bg-gradient-to-br {
+    background: linear-gradient(135deg, #94a3b8, #64748b) !important;
+}
+
+/* ========================
+   3. MOBILE HEADER
+   ======================== */
+header.lg\:hidden {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border-bottom-color: #e2e8f0 !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ========================
+   4. MAIN CONTENT AREA
+   ======================== */
+main, .flex-1 {
+    background: transparent !important;
+}
+
+/* ========================
+   5. CARDS & TABLES
+   ======================== */
+.bg-card,
+[class*="bg-card"] {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Table & container wrappers */
+.rounded-3xl, .rounded-2xl, .rounded-xl {
+    border-color: #e2e8f0;
+}
+
+/* ========================
+   6. TEXT COLORS
+   ======================== */
+.text-white {
+    color: #1e293b !important;
+}
+
+.text-slate-300 {
+    color: #475569 !important;
+}
+
+.text-slate-400 {
+    color: #64748b !important;
+}
+
+/* Don't override white text on colored backgrounds (buttons, badges) */
+.bg-gradient-to-br.from-violet-500 .text-white,
+.bg-gradient-to-br.from-violet-600 .text-white,
+.bg-violet-500 .text-white,
+[class*="bg-rose"] .text-white,
+[class*="bg-emerald"] .text-white,
+[class*="bg-amber"] .text-white,
+button.text-white,
+a.text-white.bg-gradient-to-r,
+.text-primary {
+    color: inherit !important;
+}
+
+/* Icon boxes always keep white icons */
+.h-9.w-9.rounded-xl.bg-gradient-to-br .text-white,
+.h-10.w-10.rounded-2xl.bg-gradient-to-br .text-white,
+nav a .text-white {
+    color: #ffffff !important;
+}
+
+/* ========================
+   7. BORDERS
+   ======================== */
+[class*="border-white/"] {
+    border-color: #e2e8f0 !important;
+}
+
+.border-white\/10 {
+    border-color: #e2e8f0 !important;
+}
+
+.divide-white\/5 > * {
+    border-color: #e2e8f0 !important;
+}
+
+/* ========================
+   8. BACKGROUNDS
+   ======================== */
+.bg-gradient-soft {
+    background: linear-gradient(135deg, #f8faff 0%, #f1f5f9 60%, #ede9fe 100%) !important;
+}
+
+.bg-white\/5 {
+    background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+.bg-white\/10 {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+.hover\:bg-white\/10:hover {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+.hover\:bg-accent\/60:hover {
+    background-color: rgba(139, 84, 255, 0.08) !important;
+}
+
+.bg-background {
+    background-color: #f1f5f9 !important;
+}
+
+/* ========================
+   9. SHADOWS
+   ======================== */
+.shadow-soft {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07) !important;
+}
+
+/* ========================
+   10. SCROLL & INPUT
+   ======================== */
+::-webkit-scrollbar-track {
+    background: #f1f5f9 !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1 !important;
+    border-radius: 4px;
+}
+
+input, select, textarea {
+    background-color: #f8fafc !important;
+    color: #1e293b !important;
+    border-color: #e2e8f0 !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #8d54ff !important;
+    box-shadow: 0 0 0 3px rgba(139, 84, 255, 0.1) !important;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* ========================
+   11. TABLE ROWS
+   ======================== */
+table {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+}
+
+thead tr th {
+    background-color: #f8fafc !important;
+    color: #64748b !important;
+    border-bottom-color: #e2e8f0 !important;
+}
+
+tbody tr {
+    background-color: #ffffff !important;
+    border-bottom-color: #f1f5f9 !important;
+}
+
+tbody tr:hover {
+    background-color: #f8faff !important;
+}
+
+td, th {
+    color: #1e293b !important;
+}
+
+/* ========================
+   12. GRADIENT TEXT (keep violet)
+   ======================== */
+.bg-clip-text.text-transparent {
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+}
+
+/* ========================
+   13. MOBILE MENU BUTTON
+   ======================== */
+#mobile-menu-btn {
+    color: #475569 !important;
+}
+
+#mobile-menu-btn:hover {
+    color: #8d54ff !important;
+}
+
+/* ========================
+   14. OVERLAY / BACKDROP
+   ======================== */
+#sidebar-overlay {
+    background-color: rgba(15, 23, 42, 0.4) !important;
+}

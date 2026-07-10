@@ -1,8 +1,33 @@
 <?php
 // includes/functions.php - Utility and Security helper functions
 
-// Start session if not already started
+// Configure session cookie domain dynamically to support subdomains
 if (session_status() === PHP_SESSION_NONE) {
+    session_name('EWALLET_SESSION');
+    if (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] !== 'localhost' && strpos($_SERVER['HTTP_HOST'], '.') !== false) {
+        $host = $_SERVER['HTTP_HOST'];
+        if (strpos($host, 'admin.') === 0) {
+            // Admin subdomain: use host-only session cookie (omit domain param)
+            session_set_cookie_params([
+                'lifetime' => 0,
+                'path' => '/',
+                'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
+                'httponly' => true,
+                'samesite' => 'Lax'
+            ]);
+        } else {
+            // Main domain: use wildcard cookie to share session
+            $domain = '.' . $host;
+            session_set_cookie_params([
+                'lifetime' => 0,
+                'path' => '/',
+                'domain' => $domain,
+                'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
+                'httponly' => true,
+                'samesite' => 'Lax'
+            ]);
+        }
+    }
     session_start();
 }
 
@@ -14,31 +39,42 @@ function esc($string) {
 }
 
 /**
- * Generate CSRF Token and store in session if not exists
+ * Get CSRF secret key (based on server constants)
  */
-function generate_csrf_token() {
-    if (empty($_SESSION['csrf_token'])) {
-        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-    }
-    return $_SESSION['csrf_token'];
+function _csrf_secret() {
+    $name = defined('DB_NAME') ? DB_NAME : 'ewallet';
+    $host = defined('DB_HOST') ? DB_HOST : 'localhost';
+    return 'ew_csrf_' . $name . '_' . $host;
 }
 
 /**
- * Verify CSRF Token from POST request
+ * Generate stateless HMAC-based CSRF Token (no session needed)
+ */
+function generate_csrf_token() {
+    $secret = _csrf_secret();
+    $window = floor(time() / 1800); // 30-minute window
+    return hash_hmac('sha256', (string)$window, $secret);
+}
+
+/**
+ * Verify CSRF Token from POST request (stateless HMAC)
  */
 function verify_csrf_token() {
-    if (!isset($_POST['csrf_token']) || !isset($_SESSION['csrf_token'])) {
-        return false;
+    $token = $_POST['csrf_token'] ?? '';
+    if (empty($token)) return false;
+    $secret = _csrf_secret();
+    for ($i = 0; $i <= 2; $i++) { // valid for up to 1.5 hours
+        $window = floor(time() / 1800) - $i;
+        if (hash_equals(hash_hmac('sha256', (string)$window, $secret), $token)) return true;
     }
-    return hash_equals($_SESSION['csrf_token'], $_POST['csrf_token']);
+    return false;
 }
 
 /**
  * Output hidden CSRF input field
  */
 function csrf_input() {
-    $token = generate_csrf_token();
-    echo '<input type="hidden" name="csrf_token" value="' . $token . '">';
+    echo '<input type="hidden" name="csrf_token" value="' . generate_csrf_token() . '">';
 }
 
 /**
@@ -84,7 +120,11 @@ function get_logged_in_user($pdo) {
  * Generate a random unique Transaction ID
  */
 function generate_txid($prefix = 'TX') {
-    return $prefix . strtoupper(bin2hex(random_bytes(5)));
+    // Format: EW-{PREFIX}-{DATE}-{RANDOM8}
+    // e.g.  EW-DEP-20260710-A3F8C21B
+    $date   = date('Ymd');
+    $random = strtoupper(bin2hex(random_bytes(4)));
+    return 'EW-' . strtoupper($prefix) . '-' . $date . '-' . $random;
 }
 
 /**
@@ -126,7 +166,10 @@ function format_amount($amount, $currency = 'BDT') {
  * Redirect user if they are not an administrator
  */
 function require_admin($pdo) {
-    require_login();
+    if (!is_logged_in()) {
+        header("Location: " . get_admin_url() . "/login");
+        exit;
+    }
     $user = get_logged_in_user($pdo);
     if (!$user || (int)$user['is_admin'] !== 1) {
         header("HTTP/1.1 403 Forbidden");
@@ -242,4 +285,76 @@ function render_toasts($local_errors = [], $local_success = '') {
     </script>
     <?php
 }
+
+/**
+ * Read configuration variables from .env file securely
+ */
+function get_env($key, $default = null) {
+    static $env = null;
+    if ($env === null) {
+        $env = [];
+        $env_file = __DIR__ . '/../.env';
+        if (file_exists($env_file)) {
+            $lines = file($env_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+            foreach ($lines as $line) {
+                if (strpos(trim($line), '#') === 0) continue;
+                $parts = explode('=', $line, 2);
+                if (count($parts) === 2) {
+                    $env[trim($parts[0])] = trim($parts[1]);
+                }
+            }
+        }
+    }
+    return $env[$key] ?? getenv($key) ?? $default;
+}
+
+/**
+ * Get the Admin Panel base URL dynamically based on host
+ */
+function get_admin_url() {
+    if (isset($_SERVER['HTTP_HOST'])) {
+        $host = $_SERVER['HTTP_HOST'];
+        if (strpos($host, 'admin.') === 0) {
+            $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
+            return $protocol . $host;
+        }
+        $parts = explode('.', $host);
+        if (count($parts) >= 2 && $parts[0] !== 'localhost') {
+            $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'http://';
+            $domain = (strpos($host, 'www.') === 0) ? substr($host, 4) : $host;
+            return $protocol . 'admin.' . $domain;
+        }
+    }
+    return '/admin';
+}
+
+/**
+ * Create a notification for a user
+ */
+function create_notification($pdo, $user_id, $title, $message) {
+    try {
+        $stmt = $pdo->prepare("INSERT INTO notifications (user_id, title, message) VALUES (?, ?, ?)");
+        $stmt->execute([$user_id, $title, $message]);
+    } catch (PDOException $e) {
+        error_log("Failed to create notification: " . $e->getMessage());
+    }
+}
+
+// Auto-create notifications table at boot level outside transactions
+if (isset($pdo)) {
+    try {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS notifications (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            user_id INT NOT NULL,
+            title VARCHAR(255) NOT NULL,
+            message TEXT NOT NULL,
+            is_read TINYINT(1) DEFAULT 0,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    } catch (Exception $e) {
+        error_log("Failed to auto-create notifications table: " . $e->getMessage());
+    }
+}
+
+
 
